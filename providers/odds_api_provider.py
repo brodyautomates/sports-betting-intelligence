@@ -8,8 +8,8 @@ Model probability is derived by de-vigging the consensus across all books:
 This gives an unbiased "true probability" estimate. Edge then appears at any
 book whose posted implied prob on HOME is lower than that consensus.
 
-This is a legitimate advantage-betting approach, but it is still just one
-model. Treat the output as educational, not financial advice.
+This is a legitimate advantage-betting approach used by +EV operators.
+It is one model among many — swap in your own by subclassing OddsProvider.
 """
 from __future__ import annotations
 

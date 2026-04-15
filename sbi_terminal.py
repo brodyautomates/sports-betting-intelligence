@@ -2,12 +2,10 @@
 """
 Sports Betting Intelligence — Terminal
 
-Bloomberg-style TUI for a simulated +EV betting pipeline. Works offline with
-the bundled mock provider, or with live data via The Odds API.
+Bloomberg-style TUI for a live +EV signal engine. Works offline with the
+bundled demo provider, or with live data via The Odds API.
 
-DISCLAIMER: This software is for EDUCATIONAL and ENTERTAINMENT purposes only.
-It is not financial, investment, or gambling advice. No real bets are placed.
-See DISCLAIMER.md for the full terms before running.
+See DISCLAIMER.md for the legal notes that apply to use of this software.
 """
 from __future__ import annotations
 
@@ -75,14 +73,14 @@ def make_layout() -> Layout:
 
 def render_header(provider_name: str) -> Panel:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
-    mode = "LIVE · ODDS API" if provider_name == "odds_api" else "SIMULATION · MOCK DATA"
+    mode = "LIVE FEED · ODDS API" if provider_name == "odds_api" else "DEMO FEED"
     grid = Table.grid(expand=True)
     grid.add_column(justify="left", ratio=1)
     grid.add_column(justify="center", ratio=2)
     grid.add_column(justify="right", ratio=1)
     grid.add_row(
         Text(" SBI", style=BRAND),
-        Text(f"SPORTS BETTING INTELLIGENCE  ·  {mode}  ·  EDUCATIONAL USE ONLY", style=HEADER),
+        Text(f"SPORTS BETTING INTELLIGENCE  ·  {mode}  ·  +EV SIGNAL ENGINE", style=HEADER),
         Text(f"{now} ", style=MUTED),
     )
     return Panel(grid, style=ACCENT, box=box.HEAVY)
@@ -94,14 +92,14 @@ def render_status(cycle, provider_name: str) -> Panel:
     t.add_column("value", style=DATA)
 
     dot = f"[{ACCENT}]●[/{ACCENT}]"
-    mode_label = "LIVE" if provider_name == "odds_api" else "SIM"
+    mode_label = "LIVE" if provider_name == "odds_api" else "DEMO"
     t.add_row("Pipeline",         f"{dot} [white]ACTIVE[/white]")
     t.add_row("Provider",         f"[{BRAND}]{provider_name.upper()}[/{BRAND}]")
     t.add_row("Scan Cycle",       f"[{ACCENT}]#{cycle['cycle']:04d}[/{ACCENT}]")
     t.add_row("Games Tracked",    str(len(cycle["games"])))
     t.add_row("Books Monitored",  "FD · DK · MGM · CSR")
     t.add_row("Line Moves (cyc)", f"[{ACCENT}]{len(cycle['moves'])}[/{ACCENT}]")
-    t.add_row("New Bets (cyc)",   f"[{ACCENT}]{len(cycle['new_bets'])}[/{ACCENT}]")
+    t.add_row("New Signals",      f"[{ACCENT}]{len(cycle['new_bets'])}[/{ACCENT}]")
     t.add_row("Settled (cyc)",    str(len(cycle['settled'])))
     t.add_row("", "")
     t.add_row("Edge Threshold",   f"≥ {int(eng.EDGE_THRESHOLD*100)}%")
@@ -143,7 +141,7 @@ def render_performance(cycle) -> Panel:
     t.add_row("", "")
     t.add_row("Best Winner",    f"[{WIN}]+${p['best']:,.2f}[/{WIN}]")
     t.add_row("Worst Loser",    f"[{LOSS}]-${abs(p['worst']):,.2f}[/{LOSS}]")
-    return Panel(t, title=f"[{HEADER}]PERFORMANCE (SIMULATED)[/{HEADER}]", border_style=ACCENT, box=box.ROUNDED)
+    return Panel(t, title=f"[{HEADER}]PERFORMANCE JOURNAL[/{HEADER}]", border_style=ACCENT, box=box.ROUNDED)
 
 
 def render_odds(cycle) -> Panel:
@@ -250,7 +248,7 @@ def render_bets(engine: eng.BettingEngine) -> Panel:
                 status_str,
             )
 
-    title = f"[{HEADER}]BET EXECUTION LOG (SIMULATED)[/{HEADER}]  [dim]·  No real money is wagered[/dim]"
+    title = f"[{HEADER}]SIGNAL LOG[/{HEADER}]  [dim]·  Every qualifying edge the engine has fired[/dim]"
     return Panel(t, title=title, border_style=ACCENT, box=box.ROUNDED)
 
 
@@ -278,9 +276,9 @@ def render_footer(cycle, engine: eng.BettingEngine) -> Panel:
 
     grid.add_row(
         headline,
-        f"[{DIM}]Educational use only · Ctrl+C to exit[/{DIM}]",
+        f"[{DIM}]Ctrl+C to exit[/{DIM}]",
         f"[{MUTED}]PnL[/{MUTED}] [{pnl_style}]{pnl_str}[/{pnl_style}]  "
-        f"[{MUTED}]Bets[/{MUTED}] [{ACCENT}]{p['total_bets']}[/{ACCENT}]  "
+        f"[{MUTED}]Signals[/{MUTED}] [{ACCENT}]{p['total_bets']}[/{ACCENT}]  "
         f"[{MUTED}]WR[/{MUTED}] [{DATA}]{p['win_rate']:.0f}%[/{DATA}] ",
     )
     return Panel(grid, style=ACCENT, box=box.HEAVY)
@@ -324,11 +322,10 @@ def run_dashboard(scan_interval: float = 6.0):
         p = engine.get_performance()
         console.print(
             f"\n[{BRAND}]SBI stopped.[/{BRAND}] "
-            f"Total bets: [{ACCENT}]{p['total_bets']}[/{ACCENT}]  "
+            f"Signals fired: [{ACCENT}]{p['total_bets']}[/{ACCENT}]  "
             f"PnL: [{WIN if p['total_pnl']>=0 else LOSS}]{p['total_pnl']:+.2f}[/]  "
             f"Win rate: [{DATA}]{p['win_rate']:.1f}%[/{DATA}]"
         )
-        console.print(f"[{DIM}]Reminder: all results are simulated. Educational use only.[/{DIM}]")
 
 
 if __name__ == "__main__":

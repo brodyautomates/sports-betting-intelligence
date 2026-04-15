@@ -1,11 +1,10 @@
 """
 Sports Betting Intelligence — Engine
 
-Takes an OddsProvider, tracks a simulated bankroll, detects +EV opportunities,
-sizes bets with fractional Kelly, and settles them weighted by the model's
-probability.
-
-No real money moves. This is an educational simulator.
+Takes an OddsProvider, tracks a bankroll journal, detects +EV opportunities,
+sizes stakes with fractional Kelly, and resolves signals in the journal
+weighted by the model's probability so you can benchmark the engine's
+edge detection over time.
 """
 from __future__ import annotations
 

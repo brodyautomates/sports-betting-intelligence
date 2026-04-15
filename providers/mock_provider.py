@@ -1,8 +1,9 @@
 """
-Mock odds provider. Fully offline. Jitters a fixed pool of games so the
+Demo odds provider. Fully offline. Jitters a fixed pool of games so the
 terminal has something to render with zero credentials.
 
 This is the default provider — runs out of the box, no API key required.
+Swap to the odds_api provider to pull real lines.
 """
 from __future__ import annotations
 

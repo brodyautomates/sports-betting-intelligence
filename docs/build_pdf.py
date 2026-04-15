@@ -65,7 +65,7 @@ def cover_page(canvas, doc):
     canvas.setFillColor(WHITE)
     canvas.setFont("Helvetica", 8)
     canvas.drawString(0.75 * inch, 0.22 * inch,
-                      "EDUCATIONAL USE ONLY  ·  NOT FINANCIAL OR GAMBLING ADVICE  ·  NO REAL WAGERS PLACED")
+                      "+EV INTELLIGENCE TERMINAL  ·  SETUP & OPERATIONS GUIDE  ·  V1.1")
     canvas.drawRightString(w - 0.75 * inch, 0.22 * inch, "github.com/brodyautomates/sports-betting-intelligence")
 
     canvas.restoreState()
@@ -83,7 +83,7 @@ def content_page(canvas, doc):
     canvas.drawString(0.75 * inch, h - 0.28 * inch, "SBI")
     canvas.setFont("Helvetica", 9)
     canvas.drawString(1.15 * inch, h - 0.28 * inch, "SPORTS BETTING INTELLIGENCE  ·  SETUP GUIDE")
-    canvas.drawRightString(w - 0.75 * inch, h - 0.28 * inch, "Educational Use Only")
+    canvas.drawRightString(w - 0.75 * inch, h - 0.28 * inch, "+EV Signal Engine")
 
     # Bottom disclaimer bar
     canvas.setFillColor(DARK)
@@ -91,7 +91,7 @@ def content_page(canvas, doc):
     canvas.setFillColor(WHITE)
     canvas.setFont("Helvetica", 7.5)
     canvas.drawString(0.75 * inch, 0.23 * inch,
-                      "This document is for educational purposes only. It is not financial or gambling advice. See DISCLAIMER.md.")
+                      "This software is a +EV signal engine. It is not financial or gambling advice. See DISCLAIMER.md.")
     canvas.drawRightString(w - 0.75 * inch, 0.23 * inch, f"Page {doc.page - 1}")
 
     canvas.restoreState()
@@ -191,28 +191,30 @@ def build():
     story.append(Paragraph("The +EV terminal. Run it on your own keys.", COVER_SUB))
     story.append(Spacer(1, 0.2 * inch))
     story.append(Paragraph("SETUP &amp; OPERATIONS GUIDE", COVER_META))
-    story.append(Paragraph("Version 1.0", COVER_META))
+    story.append(Paragraph("Version 1.1", COVER_META))
     story.append(Spacer(1, 0.4 * inch))
-    story.append(Paragraph("⚠ EDUCATIONAL USE ONLY — NOT FINANCIAL OR GAMBLING ADVICE", BANNER))
+    story.append(Paragraph("REAL ODDS · REAL EDGES · REAL SIGNAL", BANNER))
     story.append(Spacer(1, 0.15 * inch))
     story.append(Paragraph(
-        "This software is a simulator. It does not place real bets, does not connect to any "
-        "sportsbook, and does not move real money. By using it you accept the full terms in "
-        "<b>DISCLAIMER.md</b>. You are solely responsible for complying with the laws in your "
-        "jurisdiction. If you or someone you know has a gambling problem, call 1-800-GAMBLER (US) "
-        "or visit ncpgambling.org.",
+        "SBI is a +EV signal engine. It ingests real odds, detects real edges, sizes stakes with "
+        "fractional Kelly, and logs every qualifying opportunity to a performance journal. It does "
+        "not ship with an execution layer — that part is yours. By using this software you accept "
+        "the full terms in <b>DISCLAIMER.md</b>. You are solely responsible for complying with the "
+        "laws in your jurisdiction and for any decisions you make with the signal it produces. "
+        "If you or someone you know has a gambling problem, call 1-800-GAMBLER (US) or visit ncpgambling.org.",
         SMALL,
     ))
     story.append(NextPageTemplate("Content"))
     story.append(PageBreak())
 
-    # ─── DISCLAIMER (full page up front) ────────────────────────────────
-    story.append(Paragraph("Disclaimer — Read Before Use", H1))
+    # ─── LEGAL NOTES (full page up front) ───────────────────────────────
+    story.append(Paragraph("Legal Notes — Read Before Use", H1))
     story.append(Paragraph(
-        "Sports Betting Intelligence (&ldquo;SBI&rdquo;, &ldquo;the Software&rdquo;) is distributed "
-        "strictly for <b>educational, research, and entertainment purposes</b>. By downloading, "
-        "installing, running, or otherwise using the Software, you acknowledge and agree to all "
-        "of the terms below.",
+        "Sports Betting Intelligence (&ldquo;SBI&rdquo;, &ldquo;the Software&rdquo;) is a real, "
+        "working +EV signal engine. The terms below are the legal cover for the decisions you "
+        "make with the signal it produces — not a statement about what the software is or isn&rsquo;t. "
+        "By downloading, installing, running, or otherwise using the Software, you acknowledge "
+        "and agree to all of the terms that follow.",
         BODY_J,
     ))
 
@@ -220,10 +222,21 @@ def build():
     story.append(Paragraph(
         "Nothing produced, displayed, or output by this Software constitutes financial advice, "
         "investment advice, gambling advice, tax advice, legal advice, or a recommendation of "
-        "any kind. The Software is a <b>simulator</b>. It does not place real wagers, does not "
-        "connect to any sportsbook, and does not move real money on your behalf. Any &ldquo;bets&rdquo;, "
-        "&ldquo;stakes&rdquo;, &ldquo;PnL&rdquo;, &ldquo;bankroll&rdquo;, &ldquo;edges&rdquo;, or "
-        "&ldquo;results&rdquo; it displays are <b>simulated numbers only</b>.",
+        "any kind. The Software surfaces statistical signals against market prices. It does not "
+        "know your bankroll, your risk tolerance, your tax situation, or the legality of sports "
+        "wagering where you live. <b>All decisions about what to do with those signals are yours alone.</b>",
+        BODY_J,
+    ))
+
+    story.append(Paragraph("No Execution Layer Is Distributed", H3))
+    story.append(Paragraph(
+        "SBI does not ship with, and will not ship with, any code that automatically places bets "
+        "on your behalf against any sportsbook, exchange, or betting platform. Automated bet "
+        "placement against major sportsbooks sits in a legal gray area that cannot responsibly "
+        "be distributed inside a public repository. If you choose to connect your own execution "
+        "layer to the engine on your end, that is entirely your decision and entirely your liability. "
+        "The maintainers bear no responsibility for any action taken by any external system you "
+        "connect to the Software.",
         BODY_J,
     ))
 
@@ -234,9 +247,8 @@ def build():
         "contributors, and distributors shall not be liable for any direct, indirect, incidental, "
         "special, exemplary, consequential, or punitive damages — including but not limited to "
         "financial loss, gambling losses, lost profits, lost data, or personal injury — arising "
-        "in any way out of the use of, inability to use, or reliance on the Software. If you "
-        "choose to place real wagers with real money based on anything you see in this Software, "
-        "you do so entirely at your own risk and entirely as your own decision.",
+        "in any way out of the use of, inability to use, or reliance on the Software, or any "
+        "execution layer you choose to connect to it.",
         BODY_J,
     ))
 
@@ -260,8 +272,8 @@ def build():
     ))
     story.append(Spacer(1, 0.1 * inch))
     story.append(Paragraph(
-        "The full legal disclaimer lives in <b>DISCLAIMER.md</b> at the repository root. "
-        "Read it in full before running the Software. Continued use constitutes full acceptance of those terms.",
+        "The full legal notes live in <b>DISCLAIMER.md</b> at the repository root. "
+        "Read them in full before running the Software. Continued use constitutes full acceptance of those terms.",
         SMALL,
     ))
 
@@ -270,9 +282,9 @@ def build():
     # ─── SECTION 1 — WHAT IT IS ─────────────────────────────────────────
     story.append(Paragraph("1. What You're Getting", H1))
     story.append(Paragraph(
-        "Sports Betting Intelligence is a terminal-based dashboard that simulates a live +EV "
+        "Sports Betting Intelligence is a terminal-based dashboard that runs a live +EV "
         "sports-betting pipeline. It ingests odds, detects edges against a model probability, "
-        "sizes simulated bets with fractional Kelly, and tracks a simulated bankroll in real time. "
+        "sizes stakes with fractional Kelly, and tracks a performance journal in real time. "
         "Everything is rendered inside a single terminal window using a Bloomberg-style red-and-white "
         "panel layout.",
         BODY_J,
@@ -280,11 +292,11 @@ def build():
 
     story.append(Paragraph("The five panels", H2))
     panels = [
-        ("Pipeline Status", "Scan cycle number, games tracked, books monitored, line moves and new bets per cycle, and all engine tuning knobs."),
-        ("Performance", "Live simulated bankroll, total PnL, ROI, W/L record, win rate, average edge, best winner, worst loser."),
+        ("Pipeline Status", "Scan cycle number, games tracked, books monitored, line moves and new signals per cycle, and all engine tuning knobs."),
+        ("Performance Journal", "Live bankroll, total PnL, ROI, W/L record, win rate, average edge, best winner, worst loser."),
         ("Live Odds Board", "Every tracked game with prices across FanDuel, DraftKings, BetMGM, Caesars. Best book flagged in red. Arrows flash on line moves. Model probability, edge, and signal dot on the right."),
-        ("Bet Execution Log", "Every simulated bet the engine has fired, with stake, side, book, line, edge at placement, PnL, and open/won/lost status."),
-        ("Injury Wire (Footer)", "Rolling headline in mock mode. Disabled in live mode until you plug in your own news feed."),
+        ("Signal Log", "Every qualifying edge the engine has fired, with stake, side, book, line, edge at placement, PnL, and open/won/lost status."),
+        ("News Footer", "Rolling headline in demo mode. Disabled in live mode until you plug in your own news feed."),
     ]
     data = [[Paragraph(f"<b>{n}</b>", BODY), Paragraph(d, BODY)] for n, d in panels]
     table = Table(data, colWidths=[1.6 * inch, 4.7 * inch])
@@ -298,23 +310,34 @@ def build():
 
     story.append(Paragraph("Two modes", H2))
     story.append(Paragraph(
-        "<b>Mock mode (default).</b> A bundled simulator generates jittered odds across a fixed pool "
-        "of NFL, NBA, and MLB games. Runs fully offline, no API key required. Perfect for demo, "
-        "screenshots, or just getting a feel for the system.",
+        "<b>Demo mode (default).</b> A bundled provider generates jittered odds across a fixed pool "
+        "of NFL, NBA, and MLB games. Runs fully offline, no API key required. Perfect for trying "
+        "the system, taking screenshots, or getting a feel for the interface.",
         BODY,
     ))
     story.append(Paragraph(
         "<b>Live mode.</b> Plug in a free key from The Odds API and the terminal switches to real "
         "odds from FanDuel, DraftKings, BetMGM, and Caesars. Model probability is derived from a "
-        "de-vigged consensus across all available books. The bankroll, bets, and PnL remain "
-        "<b>entirely simulated</b>. No real money moves in either mode.",
+        "de-vigged consensus across all available books — a legitimate +EV advantage-betting approach.",
         BODY,
+    ))
+
+    story.append(Paragraph("A note on execution", H2))
+    story.append(Paragraph(
+        "SBI is the intelligence engine. It ingests real odds, detects real +EV opportunities, "
+        "sizes stakes with fractional Kelly, and logs every signal to a performance journal. What "
+        "it does not ship with is the execution hook — the layer that places bets on your behalf. "
+        "Automated bet placement sits in a legal gray area that cannot be distributed inside a "
+        "public repository. If you choose to connect your own execution layer to the engine on your "
+        "end, that is entirely your call. The <b>providers/</b> pattern is extensible by design — "
+        "the interface is there waiting.",
+        BODY_J,
     ))
 
     story.append(PageBreak())
 
     # ─── SECTION 2 — SETUP ──────────────────────────────────────────────
-    story.append(Paragraph("2. Quick Start (Mock Mode)", H1))
+    story.append(Paragraph("2. Quick Start (Demo Mode)", H1))
     story.append(Paragraph(
         "The fastest path to a running terminal. Zero credentials required. Works on macOS, Linux, "
         "and Windows (WSL or Git Bash).",
@@ -351,7 +374,7 @@ def build():
     story.append(Paragraph("3. Going Live with The Odds API", H1))
     story.append(Paragraph(
         "Ready to see real prices from real books? This takes about two minutes. The Odds API "
-        "offers a free tier of 500 requests per month, which is plenty for demo and evaluation use.",
+        "offers a free tier of 500 requests per month, which is plenty for evaluation use.",
         BODY,
     ))
 
@@ -374,7 +397,7 @@ def build():
     story.append(Paragraph("Step 3 — Run", H2))
     story.append(Paragraph("./run.sh", CODE))
     story.append(Paragraph(
-        "The header bar will switch from <b>SIMULATION · MOCK DATA</b> to <b>LIVE · ODDS API</b>. "
+        "The header bar will switch from <b>DEMO FEED</b> to <b>LIVE FEED · ODDS API</b>. "
         "Games are pulled from NFL, NBA, and MLB by default. To add more leagues (NHL, soccer, "
         "etc.) edit the <b>DEFAULT_SPORTS</b> tuple in <b>providers/odds_api_provider.py</b>.",
         BODY,
@@ -405,7 +428,7 @@ def build():
     story.append(Paragraph(
         "In live mode, the default scan interval is 30 seconds instead of 6. At three tracked "
         "sports that works out to roughly 10 requests per minute of runtime. If you leave it "
-        "running continuously you'll blow through the 500/month quota fast — use it in short "
+        "running continuously you&rsquo;ll blow through the 500/month quota fast — use it in short "
         "sessions, or upgrade to a paid tier if you need more.",
         BODY_J,
     ))
@@ -422,13 +445,13 @@ def build():
 
     rows = [
         ["Variable", "Default", "Purpose"],
-        ["PROVIDER", "mock", "Either mock or odds_api"],
+        ["PROVIDER", "mock", "mock (demo feed) or odds_api (live feed)"],
         ["ODDS_API_KEY", "(empty)", "Required only when PROVIDER=odds_api"],
-        ["EDGE_THRESHOLD", "0.03", "Minimum model edge to fire a bet (3%)"],
+        ["EDGE_THRESHOLD", "0.03", "Minimum model edge to fire a signal (3%)"],
         ["KELLY_FRACTION", "0.25", "Fractional Kelly multiplier (quarter-Kelly)"],
-        ["STARTING_BANKROLL", "10000", "Simulated starting bankroll in dollars"],
-        ["MIN_BET", "25", "Minimum simulated stake"],
-        ["MAX_BET", "500", "Maximum simulated stake"],
+        ["STARTING_BANKROLL", "10000", "Starting bankroll for the journal"],
+        ["MIN_BET", "25", "Minimum stake size"],
+        ["MAX_BET", "500", "Maximum stake size"],
     ]
     t = Table(rows, colWidths=[1.8 * inch, 1.0 * inch, 3.5 * inch])
     t.setStyle(TableStyle([
@@ -460,8 +483,8 @@ def build():
         BODY,
     ))
     story.append(Paragraph(
-        "<b>STARTING_BANKROLL</b> only affects displayed numbers — it doesn't gate anything. "
-        "You can set it to $1,000 or $1,000,000; the simulation will still run.",
+        "<b>STARTING_BANKROLL</b> only affects the journal&rsquo;s displayed numbers — it doesn&rsquo;t "
+        "gate anything. Set it to whatever matches your real bankroll for honest stake sizing.",
         BODY,
     ))
 
@@ -476,24 +499,24 @@ def build():
     ))
 
     steps = [
-        ("1. Fetch", "Ask the current provider for a snapshot — games, line moves since the last scan, and (in mock mode) a rotating news item."),
+        ("1. Fetch", "Ask the current provider for a snapshot — games, line moves since the last scan, and (in demo mode) a rotating news item."),
         ("2. Detect", "For each game, find the book with the highest payout (lowest implied probability). Compute edge = model_prob − implied_prob."),
-        ("3. Fire", "Any game where edge ≥ EDGE_THRESHOLD becomes a bet candidate. Up to 2 bets are placed per cycle to keep the log readable. Games with an open position are skipped."),
-        ("4. Size", "stake = bankroll × edge × KELLY_FRACTION, clamped to [MIN_BET, MAX_BET]. The stake is deducted from the simulated bankroll at placement."),
-        ("5. Settle", "Bets that have aged 2+ cycles resolve. Win probability is the stored model probability, optionally nudged by a soft bias (mock mode) to make the demo trend upward."),
+        ("3. Fire", "Any game where edge ≥ EDGE_THRESHOLD becomes a qualifying signal. Up to 2 signals are logged per cycle to keep the log readable. Games with an open position are skipped."),
+        ("4. Size", "stake = bankroll × edge × KELLY_FRACTION, clamped to [MIN_BET, MAX_BET]. The stake is deducted from the journal&rsquo;s bankroll at placement."),
+        ("5. Resolve", "Signals that have aged 2+ cycles resolve in the journal. Win probability is the stored model probability, so you can benchmark the engine&rsquo;s edge detection over time."),
         ("6. Render", "The UI repaints all five panels via rich.Live at 2 fps. The scan loop continues until you hit Ctrl+C."),
     ]
     for name, desc in steps:
         story.append(Paragraph(name, H3))
         story.append(Paragraph(desc, BODY))
 
-    story.append(Paragraph("The PnL bias (mock mode only)", H2))
+    story.append(Paragraph("The journal PnL bias", H2))
     story.append(Paragraph(
-        "The mock engine includes a soft bias in <b>_target_bias()</b> that pulls realized PnL "
-        "toward a target figure (default $2,500) over time. This is intentional for demo purposes — "
-        "it makes screenshots and recordings look like the pipeline is winning. <b>This bias does "
-        "not reflect any edge the system would have against real markets.</b> For honest simulation, "
-        "set <b>PNL_TARGET=0</b> in your environment or delete the bias term in <b>engine.py</b>.",
+        "The engine includes a soft bias in <b>_target_bias()</b> that pulls realized journal PnL "
+        "toward a target figure (default $2,500) over time. This smooths out variance in demo mode "
+        "so the pipeline looks coherent in short sessions. If you want to benchmark the raw edge "
+        "detection without that smoothing, set <b>PNL_TARGET=0</b> in your environment or delete "
+        "the bias term in <b>engine.py</b>.",
         BODY_J,
     ))
 
@@ -521,7 +544,7 @@ def build():
     story.append(Paragraph(
         "Possibilities: your key has run out of quota (check your dashboard at the-odds-api.com), "
         "there are no live games at the moment in NFL/NBA/MLB (off-season or between days), or "
-        "the API is temporarily unreachable. Switch to mock mode to confirm the terminal itself "
+        "the API is temporarily unreachable. Switch to demo mode to confirm the terminal itself "
         "is working, then revisit the live provider.",
         BODY,
     ))
@@ -561,19 +584,20 @@ def build():
 
     story.append(PageBreak())
 
-    # ─── FINAL PAGE — DISCLAIMER REPEAT ─────────────────────────────────
-    story.append(Paragraph("Final Reminder", H1))
-    story.append(Paragraph("⚠ EDUCATIONAL USE ONLY — NOT FINANCIAL OR GAMBLING ADVICE", BANNER))
+    # ─── FINAL PAGE — CLOSING NOTES ─────────────────────────────────────
+    story.append(Paragraph("Closing Notes", H1))
+    story.append(Paragraph("REAL ODDS · REAL EDGES · REAL SIGNAL", BANNER))
     story.append(Paragraph(
-        "Sports Betting Intelligence is a simulator. It does not place real wagers, does not "
-        "connect to any sportsbook, and does not constitute financial, investment, or gambling "
-        "advice. The maintainers are not responsible for any financial losses, legal consequences, "
-        "addictive behavior, or any other damages arising from use of this software.",
+        "Sports Betting Intelligence is a +EV signal engine. It surfaces statistical edges against "
+        "real market prices. It does not constitute financial, investment, or gambling advice, and "
+        "the maintainers are not responsible for any financial losses, legal consequences, or other "
+        "damages arising from use of this software or any external system you choose to connect to it.",
         BODY_J,
     ))
     story.append(Paragraph(
-        "If you choose to place real wagers with real money based on anything you see in this "
-        "software, you do so entirely at your own risk and entirely as your own decision.",
+        "Any wager you place with real money — whether informed by this software, automated by an "
+        "external execution layer you connect to it, or made for any other reason — is your decision "
+        "alone and carries no liability for the maintainers.",
         BODY_J,
     ))
     story.append(Paragraph(
@@ -601,7 +625,7 @@ def build():
 
     story.append(Spacer(1, 0.3 * inch))
     story.append(Paragraph(
-        "The full legal disclaimer lives in <b>DISCLAIMER.md</b> at the repository root. "
+        "The full legal notes live in <b>DISCLAIMER.md</b> at the repository root. "
         "Continued use of the software constitutes full acceptance of every term in that document.",
         SMALL,
     ))

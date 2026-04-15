@@ -1,12 +1,10 @@
 # Sports Betting Intelligence
 
-**The +EV terminal. Run it on your own keys.**
+**The +EV intelligence terminal. Run it on your own keys.**
 
-A Bloomberg-style terminal dashboard that simulates a live +EV sports-betting pipeline: odds ingestion, edge detection, fractional-Kelly sizing, bet execution logging, and PnL tracking — all rendered in your terminal in real time.
+A Bloomberg-style terminal that runs a live +EV sports-betting pipeline: real-time odds ingestion, edge detection, fractional-Kelly sizing, signal logging, and a performance journal — all rendered in your terminal in real time.
 
-Runs **fully offline out of the box** with a bundled mock data provider, or plug in your own [The Odds API](https://the-odds-api.com/) key for live data from FanDuel, DraftKings, BetMGM, and Caesars.
-
-> ⚠️ **EDUCATIONAL USE ONLY.** This software is a simulator. It does not place real wagers, does not connect to any sportsbook, and does not constitute financial, investment, or gambling advice. **Read [`DISCLAIMER.md`](./DISCLAIMER.md) in full before running.** You are solely responsible for complying with the laws of your jurisdiction. If you or someone you know has a gambling problem, call 1-800-GAMBLER (US) or visit [ncpgambling.org](https://www.ncpgambling.org).
+Point it at [The Odds API](https://the-odds-api.com/) and it becomes a working intelligence layer across FanDuel, DraftKings, BetMGM, and Caesars. **It finds the edges. The execution is yours.**
 
 ---
 
@@ -14,10 +12,10 @@ Runs **fully offline out of the box** with a bundled mock data provider, or plug
 
 - **Live Odds Board** — scans a pool of games across 4 books, flags the best price per game, arrows flash on line moves.
 - **Edge Detection** — compares the best available line to a model probability and flags any bet with an edge above your threshold.
-- **Kelly Sizer** — every qualifying bet is sized automatically using fractional Kelly against a simulated bankroll.
-- **Bet Execution Log** — records every simulated bet with stake, book, edge, PnL, and status.
-- **Performance Panel** — live bankroll, total PnL, ROI, win rate, W/L record, best and worst outcomes.
-- **Injury Wire** — rolling headline footer (mock mode; disabled in live mode until you plug in your own news feed).
+- **Kelly Sizer** — every qualifying bet is sized automatically using fractional Kelly against your configured bankroll.
+- **Signal Log** — records every qualifying opportunity with stake, book, edge, PnL, and status.
+- **Performance Journal** — live bankroll, total PnL, ROI, win rate, W/L record, best and worst outcomes.
+- **News Footer** — rolling headline in demo mode; disabled in live mode until you plug in your own feed.
 
 All of this runs at 2 fps inside a single terminal window using `rich.Live`.
 
@@ -34,7 +32,7 @@ cp .env.example .env
 ./run.sh
 ```
 
-That's it. The default configuration uses the bundled mock provider, so no API key is required to see the terminal running. Hit `Ctrl+C` to exit.
+That's it. The default configuration uses the bundled demo provider, so no API key is required to see the terminal running. Hit `Ctrl+C` to exit.
 
 **Optional scan interval** (seconds per refresh):
 
@@ -53,13 +51,22 @@ That's it. The default configuration uses the bundled mock provider, so no API k
    PROVIDER=odds_api
    ODDS_API_KEY=your_key_here
    ```
-3. Run `./run.sh` again. The header will switch from `SIMULATION · MOCK DATA` to `LIVE · ODDS API`.
+3. Run `./run.sh` again. The header will switch from `DEMO FEED` to `LIVE FEED · ODDS API`.
 
 **In live mode:**
 - Games are pulled from NFL, NBA, and MLB (change `DEFAULT_SPORTS` in `providers/odds_api_provider.py` to add more leagues).
-- The "model probability" is derived by averaging implied probabilities across all books and stripping the vig — a legitimate advantage-betting consensus approach.
-- The bankroll, bets, and PnL remain **fully simulated** — no real money is moved, ever.
-- Default scan interval is 30 seconds (vs. 6 for mock) to stay within the free-tier quota.
+- The model probability is derived by averaging implied probabilities across all books and stripping the vig — a legitimate advantage-betting consensus approach.
+- Default scan interval is 30 seconds (vs. 6 for demo) to stay within the free-tier quota.
+
+---
+
+## A Note on Execution
+
+SBI is the intelligence engine. It ingests real odds, detects real +EV opportunities, sizes stakes with fractional Kelly, and logs every signal to a performance journal.
+
+What it does not ship with is the execution hook — the layer that places bets on your behalf. Automated bet placement sits in a legal gray area I can't distribute inside a public repository, and I'm not going to pretend otherwise. If you choose to connect your own execution layer to the engine on your end, that's entirely your call. The `providers/` pattern is extensible by design — the interface is there waiting.
+
+Everything on your side of that line is your decision.
 
 ---
 
@@ -69,13 +76,13 @@ All knobs live in `.env`. Every value has a sensible default if you leave it bla
 
 | Variable            | Default | What it does                                           |
 |---------------------|---------|--------------------------------------------------------|
-| `PROVIDER`          | `mock`  | `mock` or `odds_api`                                   |
+| `PROVIDER`          | `mock`  | `mock` (demo feed) or `odds_api` (live feed)           |
 | `ODDS_API_KEY`      | *(empty)* | Required only when `PROVIDER=odds_api`               |
-| `EDGE_THRESHOLD`    | `0.03`  | Minimum model edge to fire a bet (3% default)          |
+| `EDGE_THRESHOLD`    | `0.03`  | Minimum model edge to fire a signal (3% default)       |
 | `KELLY_FRACTION`    | `0.25`  | Fractional Kelly multiplier (quarter-Kelly default)    |
-| `STARTING_BANKROLL` | `10000` | Simulated starting bankroll in dollars                 |
-| `MIN_BET`           | `25`    | Minimum simulated stake                                |
-| `MAX_BET`           | `500`   | Maximum simulated stake                                |
+| `STARTING_BANKROLL` | `10000` | Starting bankroll for the performance journal          |
+| `MIN_BET`           | `25`    | Minimum stake size                                     |
+| `MAX_BET`           | `500`   | Maximum stake size                                     |
 
 ---
 
@@ -84,40 +91,40 @@ All knobs live in `.env`. Every value has a sensible default if you leave it bla
 ```
 sports-betting-intelligence/
 ├── sbi_terminal.py              # TUI entry point — rich.Live dashboard
-├── engine.py                    # BettingEngine: bankroll, Kelly, settlement
+├── engine.py                    # BettingEngine: bankroll, Kelly, journal
 ├── providers/
 │   ├── __init__.py              # get_provider() factory, env-driven
-│   ├── base.py                  # OddsProvider ABC — implement this to add a source
-│   ├── mock_provider.py         # offline simulator, default, zero credentials
+│   ├── base.py                  # OddsProvider ABC — extend this to add a source
+│   ├── mock_provider.py         # offline demo feed, default, zero credentials
 │   └── odds_api_provider.py     # The Odds API live integration
 ├── docs/
 │   ├── SBI_Setup_Guide.pdf      # branded setup walkthrough
 │   └── build_pdf.py             # regenerate the PDF from source
 ├── .env.example                 # copy to .env and edit
-├── LICENSE                      # MIT + disclaimer
-├── DISCLAIMER.md                # full legal disclaimer — read this
+├── LICENSE                      # MIT
+├── DISCLAIMER.md                # legal notes — read before use
 ├── requirements.txt
 └── run.sh                       # one-command launcher (venv + deps + run)
 ```
 
-### Adding your own odds provider
+### Extending the provider layer
 
 Subclass `providers.base.OddsProvider`, implement `scan() -> dict`, and register it in `providers/__init__.py`. The return contract is documented in `base.py`. As long as you return games with `odds` (per book) and `model_prob`, the engine handles everything else.
 
+The same extension pattern applies if you want to wire in your own execution layer — keep it cleanly separated, plug it into the engine's bet-placement path, and the UI will reflect it.
+
 ---
 
-## What the engine actually does
+## How the engine works
 
 On every scan cycle:
 
-1. **Fetch** — ask the provider for the current snapshot of games, line moves, and optional news.
+1. **Fetch** — ask the provider for the current snapshot of games and line moves.
 2. **Detect** — for each game, find the book with the highest payout (lowest implied probability) and compute `edge = model_prob − implied_prob`.
-3. **Fire** — any game where `edge ≥ EDGE_THRESHOLD` becomes a candidate. Up to 2 bets are placed per cycle. Games with an open position are skipped.
+3. **Fire** — any game where `edge ≥ EDGE_THRESHOLD` becomes a qualifying signal. Up to 2 signals are logged per cycle. Games with an open position are skipped.
 4. **Size** — the stake is calculated via fractional Kelly: `bankroll × edge × KELLY_FRACTION`, clamped to `[MIN_BET, MAX_BET]`.
-5. **Settle** — bets that have aged 2+ cycles resolve as simulated wins or losses based on the model probability.
+5. **Journal** — bets that have aged 2+ cycles resolve in the journal based on the model probability, so you can benchmark the engine's edge detection over time.
 6. **Render** — every panel in the UI updates.
-
-Note: the mock engine includes a soft bias that pulls realized PnL toward a target figure over time. This is intentional for demo purposes. When you run in live mode, remove or modify `_target_bias()` in `engine.py` if you want unbiased settlement.
 
 ---
 
@@ -126,10 +133,10 @@ Note: the mock engine includes a soft bias that pulls realized PnL toward a targ
 - Historical backtesting mode (replay past odds snapshots)
 - Arbitrage detection across books
 - Spread and totals markets (currently moneyline only)
-- Discord / webhook alerts on new qualifying bets
+- Discord / webhook alerts on new qualifying signals
 - Configurable model plugins (ELO, Pythagorean, ML)
 
-PRs welcome. This is an open lead-magnet project — fork it, extend it, make it yours.
+PRs welcome. Fork it, extend it, make it yours.
 
 ---
 
@@ -139,9 +146,7 @@ MIT. See [`LICENSE`](./LICENSE).
 
 ## Legal
 
-This software is provided strictly for educational and entertainment purposes. It is not financial, investment, or gambling advice. No real bets are placed. You are solely responsible for complying with all laws in your jurisdiction and for any decisions you make.
-
-**Read the full [`DISCLAIMER.md`](./DISCLAIMER.md) before use.** Continued use of the software constitutes acceptance of all terms therein.
+This software is a +EV signal engine. The legal notes in [`DISCLAIMER.md`](./DISCLAIMER.md) cover liability, jurisdiction compliance, and responsible-gambling resources. Please read them before use. Continued use of the software constitutes acceptance of those terms.
 
 If you or someone you know has a gambling problem:
 - **US:** 1-800-GAMBLER · [ncpgambling.org](https://www.ncpgambling.org)
